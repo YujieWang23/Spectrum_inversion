@@ -26,7 +26,7 @@ The compiler builds the local executable from the included Fortran source. The P
 
 ## Mode kissing and mode truncation
 
-The [forward simulations](synthetic/simulate_modes.py) generate the radial Rayleigh-wave spectra for the model sweeps in Figures 4 and 6. Run from the repository root.
+The [forward simulations](synthetic/simulate_modes.py) generate the model profiles and spectra for Figures 4 and 6. Run from the repository root.
 
 ```sh
 python synthetic/simulate_modes.py kissing
@@ -36,7 +36,7 @@ python synthetic/simulate_modes.py truncation
 * **Mode kissing, Figure 4.** Compare four profiles with interfaces at 10, 60 and 160 m. The third-layer shear velocity decreases from 0.90 to 0.40 km/s while the half-space stays at 1.20 km/s. Follow the fundamental and first higher Rayleigh branches where they approach one another.
 * **Mode truncation, Figure 6.** A 30 m layer with shear velocity 0.20 km/s overlies half-spaces with velocities of 0.60, 1.15 and 1.50 km/s. The horizontal dotted line marks the half-space shear velocity. Compare the termination of trapped-mode curves with the radial spectral response near and above that line.
 
-The plots in `synthetic/figures/` overlay theoretical Rayleigh modes on the ERZWP response. Each model archive in `synthetic/results/mode_kissing/` or `synthetic/results/mode_truncation/` stores the layer model, frequency and velocity axes, unscaled radial amplitudes and modal curves. The last thickness entry denotes the half-space.
+Both figures are written as a 300 dpi PNG and a PDF in `synthetic/figures/`. The mode-kissing plot shows radial Rayleigh spectra. The mode-truncation plot pairs transverse Love spectra on the top row with radial Rayleigh spectra below. Dashed lines trace theoretical modes and the dotted lines mark the half-space shear velocity. Each model archive in `synthetic/results/mode_kissing/` or `synthetic/results/mode_truncation/` stores the layer model, frequency and velocity axes, unscaled radial amplitudes and modal curves. Truncation archives also include transverse amplitudes and Love-mode curves. The last thickness entry denotes the half-space.
 
 ![Mode kissing across the four third-layer velocities](examples/mode_kissing.png)
 
@@ -76,7 +76,11 @@ These commands run the field-data example with the repository settings. The synt
 
 Place additional images in `hefei/data_images/`. Check the pixel bounds, axis limits and colour map in [config.py](hefei/config.py) when using another plotting format. Extracted spectra go to `hefei/extracted/` and station results to `hefei/results/`. The reference velocity profile in the field output is the regional prior.
 
-![Station 0070 fit and velocity profile](examples/hefei_0070.png)
+The field plots follow the station-row layout of Figures 8–9. The red line is the inverted model, the dashed gray line is the regional starting profile and shading indicates the search range. The observed and predicted panels display the spectra saved by the inversion, scaled separately by their 95th percentiles for display. Dashed curves show the theoretical Rayleigh modes of the inverted model. The displayed score is the saved fit-window SSIM.
+
+![Channel 70 field inversion](examples/hefei_0070.png)
+![Channel 410 field inversion](examples/hefei_0410.png)
+![Channel 670 field inversion](examples/hefei_0670.png)
 
 ## Short verification run
 
