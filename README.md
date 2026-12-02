@@ -4,6 +4,8 @@ Estimate a layered shear-wave velocity profile directly from a surface-wave disp
 
 ## Forward model
 
+**ERZWP was written by Brian L. N. Kennett.** The [Fortran source](forward_demo/forward/erzwp.f) carries his program and subroutine headers. His original software distribution, *Construction of Frequency-Slowness and Frequency-Phase speed diagrams*, includes the solver documentation. The Python examples in this repository call ERZWP to generate the synthetic spectra. [Original software and documentation](https://doi.org/10.5281/zenodo.7384357) · [Reflectivity calculation, Kennett (1980)](https://doi.org/10.1111/j.1365-246X.1980.tb04299.x)
+
 The [four-layer example](forward_demo/forward_model.py) computes vertical, radial and transverse spectra. Rayleigh and Love dispersion curves from disba provide an independent overlay. Layer thicknesses are in kilometres, velocities in km/s and frequencies in Hz.
 
 ![Forward spectra and theoretical dispersion curves](examples/forward_model.png)
@@ -22,6 +24,24 @@ python forward_demo/forward_model.py
 
 The compiler builds the local executable from the included Fortran source. The Python wrapper can also build it at first use. For a headless machine set `MPLBACKEND=Agg`.
 
+## Mode kissing and mode truncation
+
+The [forward simulations](synthetic/simulate_modes.py) generate the radial Rayleigh-wave spectra for the model sweeps in Figures 4 and 6. Run from the repository root.
+
+```sh
+python synthetic/simulate_modes.py kissing
+python synthetic/simulate_modes.py truncation
+```
+
+* **Mode kissing, Figure 4.** Compare four profiles with interfaces at 10, 60 and 160 m. The third-layer shear velocity decreases from 0.90 to 0.40 km/s while the half-space stays at 1.20 km/s. Follow the fundamental and first higher Rayleigh branches where they approach one another.
+* **Mode truncation, Figure 6.** A 30 m layer with shear velocity 0.20 km/s overlies half-spaces with velocities of 0.60, 1.15 and 1.50 km/s. The horizontal dotted line marks the half-space shear velocity. Compare the termination of trapped-mode curves with the radial spectral response near and above that line.
+
+The plots in `synthetic/figures/` overlay theoretical Rayleigh modes on the ERZWP response. Each model archive in `synthetic/results/mode_kissing/` or `synthetic/results/mode_truncation/` stores the layer model, frequency and velocity axes, unscaled radial amplitudes and modal curves. The last thickness entry denotes the half-space.
+
+![Mode kissing across the four third-layer velocities](examples/mode_kissing.png)
+
+![Mode truncation across the three half-space velocities](examples/mode_truncation.png)
+
 ## Synthetic recovery
 
 The [synthetic experiment](synthetic/invert_noise.py) applies the same search to three versions of a known model's spectrum: the original, one with additive amplitude noise and one with Gaussian blur. Each inversion fits its own input. Recovery metrics compare the predictions with the clean spectrum and the known velocity profile.
@@ -35,15 +55,24 @@ Results are saved in `synthetic/results/` and figures in `synthetic/figures/`. T
 
 ![Velocity recovery and dispersion spectra for three noise conditions](examples/synthetic_noise.png)
 
-## Hefei field example
+## Hefei field examples
 
-[Image extraction](hefei/extract_dispersion.py) decodes the calibrated colour scale of the supplied station 0070 image into frequency (Hz), phase velocity (m/s) and amplitude. [Batch inversion](hefei/invert_batch.py) interpolates each observation onto the forward grid and fits the 2–20 Hz band using 18 velocity controls. The output includes the inferred profile, observed and predicted spectra, and fit metrics.
+[Image extraction](hefei/extract_dispersion.py) decodes the calibrated colour scale of each supplied channel image into frequency (Hz), phase velocity (m/s) and amplitude. [Batch inversion](hefei/invert_batch.py) interpolates each observation onto the forward grid and fits the 2–20 Hz band using 18 velocity controls. The output includes the inferred profile, observed and predicted spectra, and fit metrics.
 
 ```sh
 python hefei/extract_dispersion.py
 python hefei/invert_batch.py
 python hefei/plot_station.py
 ```
+
+The supplied inputs are dispersion-spectrum images from the Hefei study by Lei and Wang (2024). Channel **0070** is the field comparison in Figure 8. Channels **0410** and **0670** are the two locations in Figures 9a and 9b, respectively. The commands above extract and invert all three observations and plot channel 0070. To plot the other two results, run:
+
+```sh
+python hefei/plot_station.py hefei/results/0410.npz
+python hefei/plot_station.py hefei/results/0670.npz
+```
+
+These commands run the field-data example with the repository settings. The synthetic self-inversion in the upper row of Figure 8 is a separate experiment. [Hefei data source: Lei and Wang (2024)](https://doi.org/10.1785/0220240050)
 
 Place additional images in `hefei/data_images/`. Check the pixel bounds, axis limits and colour map in [config.py](hefei/config.py) when using another plotting format. Extracted spectra go to `hefei/extracted/` and station results to `hefei/results/`. The reference velocity profile in the field output is the regional prior.
 
@@ -53,7 +82,7 @@ Place additional images in `hefei/data_images/`. Check the pixel bounds, axis li
 
 Set `SPECTRUM_MAXITER=1` for either inversion to exercise the full input-to-output path quickly. Defaults are 200 generations for the synthetic experiment and 180 for Hefei. Both use 20 individuals. Set `SPECTRUM_WORKERS` to choose the worker count (default 1). Use the default iteration budgets for scientific comparisons.
 
-The forward solver source cites B. L. N. Kennett (1980), *Seismic waves in a stratified half space — II. Theoretical seismograms*. Elastic-property conversions follow Brocher (2005). The code uses the SSIM measure of Wang et al. (2004).
+Elastic-property conversions follow Brocher (2005). The code uses the SSIM measure of Wang et al. (2004).
 
 ## Verification
 

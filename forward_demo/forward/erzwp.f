@@ -1,5 +1,7 @@
 C----------------------------------------------------------------------
 C                      ** ERZWP - IS **
+C     Original software by Brian L. N. Kennett
+C     Software archive: https://doi.org/10.5281/zenodo.7384357
 C
 C         FREQUENCY_SLOWNESS RESPONSE - surface source
 C
