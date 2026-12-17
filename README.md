@@ -91,3 +91,11 @@ Elastic-property conversions follow Brocher (2005). The code uses the SSIM measu
 ## Verification
 
 On macOS with Python 3.12 and GNU Fortran, a clean source build produced all three forward spectra and Rayleigh/Love modes 0–3. With three workers and the default iteration limits, the synthetic runs produced clean-reference SSIM scores of 0.999 (clean input), 0.940 (noise) and 0.942 (blur). Station 0070 produced a 21-layer velocity profile after 3,620 objective evaluations, with fit-window SSIM 0.378. Synthetic and field scores use different reference images and fit windows.
+
+## License
+
+The authors license their original code and documentation under [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](LICENSE). If you share an adaptation, credit the authors, indicate your changes, and distribute the adaptation under the same license or a compatible license.
+
+Brian L. N. Kennett's ERZWP solver (`forward_demo/forward/erzwp.f` and `erzwp-iso.inc`) is separately licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit [Kennett's original software release](https://doi.org/10.5281/zenodo.7384357) when reusing it.
+
+The Hefei field spectra in `hefei/data_images/` come from [Lei and Wang (2024)](https://doi.org/10.1785/0220240050). Rights to those observations, including where they appear in example plots, remain with their respective rights holders.
